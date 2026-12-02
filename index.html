@@ -107,6 +107,10 @@
     font-size: 15px; color: var(--ink); cursor: pointer;
   }
   .radio-group.vertical { flex-direction: column; gap: 10px; }
+  .consent-list { margin: 0 0 6px; }
+  .consent-list dt { font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin: 16px 0 3px; }
+  .consent-list dd { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+  .consent-list a { color: var(--ink); }
   .req-note { font-size: 13px; color: var(--ink-faint); margin: 0 0 4px; }
   .radio-group input[type="radio"] {
     width: 18px; height: 18px; accent-color: var(--ink); flex: none; margin: 0;
@@ -255,8 +259,18 @@
     <div class="panel">
       <p class="eyebrow" data-i18n="eyebrow"></p>
       <h1 data-i18n="title"></h1>
-      <p data-i18n="consent1"></p>
-      <p data-i18n="consent2"></p>
+      <dl class="consent-list">
+        <dt data-i18n="cTitleLabel"></dt><dd data-i18n="cTitle"></dd>
+        <dt data-i18n="cPiLabel"></dt><dd data-i18n="cPi"></dd>
+        <dt data-i18n="cPurposeLabel"></dt><dd data-i18n="cPurpose"></dd>
+        <dt data-i18n="cDoLabel"></dt><dd data-i18n="cDo"></dd>
+        <dt data-i18n="cSafetyLabel"></dt><dd data-i18n="cSafety"></dd>
+        <dt data-i18n="cVoluntaryLabel"></dt><dd data-i18n="cVoluntary"></dd>
+        <dt data-i18n="cPrivacyLabel"></dt><dd data-i18n="cPrivacy"></dd>
+        <dt data-i18n="cMinorLabel"></dt><dd data-i18n="cMinor"></dd>
+        <dt data-i18n="cContactLabel"></dt>
+        <dd><span data-i18n="cContact"></span> <a href="mailto:hohsinni@design.kyushu-u.ac.jp">hohsinni@design.kyushu-u.ac.jp</a></dd>
+      </dl>
       <div class="stack" style="margin-top:22px">
         <p class="req-note" data-i18n="requiredNote"></p>
         <label class="field">
@@ -281,6 +295,10 @@
             <label><input type="radio" name="hearing" value="not_sure"><span data-i18n="hearingNotSure"></span></label>
           </div>
         </div>
+        <label class="check" id="guardian-row" hidden>
+          <input type="checkbox" id="guardian">
+          <span data-i18n="guardianCheck"></span>
+        </label>
         <label class="check">
           <input type="checkbox" id="consent">
           <span data-i18n="consentCheck"></span>
@@ -491,8 +509,25 @@ const I18N = {
   ja: {
     eyebrow: "［九州大学］",
     title: "水を注ぐ音の聞き取り調査",
-    consent1: "本調査は、容器に水を注ぐ音から、その容器が何の素材でできるかを判断します。 所要時間は約10分です。音声を聞き、4つの選択肢から1つを選んでいただきます。ヘッドホンまたはイヤホンのご使用をおすすめします。",
-    consent2: "回答は匿名で収集し、研究目的のみに使用されます。参加は任意であり、いつでも中止できます。",
+    cTitleLabel: "研究課題",
+    cTitle: "物理特性を超えて：マルチモーダル感覚情報が質感知覚と行動に及ぼす影響",
+    cPiLabel: "研究責任者",
+    cPi: "Hsin-Ni Ho（九州大学 芸術工学研究院）",
+    cPurposeLabel: "研究の目的",
+    cPurpose: "温度・触覚・視覚・聴覚の組み合わせから、人が質感（Shitsukan）をどのように知覚するかを理解することを目的としています。本調査では聴覚に注目し、容器に水を注ぐ音から、その容器が何の素材でできているかを判断できるかどうかを調べます。",
+    cDoLabel: "参加の内容",
+    cDo: "容器に水を注ぐ短い音声を聞き、それぞれの容器が何の素材でできていると思うかを、4つの選択肢（ガラス、スチール、プラスチック、紙）から1つ選んでお答えください。最初に練習試行があり、途中で短い休憩があります。所要時間は約10分です。本調査は、イヤホンまたはヘッドホンを使用してご参加ください。",
+    cSafetyLabel: "安全性",
+    cSafety: "本調査では、ご自身の端末で音を聞くだけで、センサー等は使用しません。音量は、聞きやすい大きさで、80 dBA未満に設定することをおすすめします。80 dBAは、交通量の多い道路の近くの騒音や、すぐそばで鳴る大きな目覚まし時計の音くらいの大きさです。それほど大きく、またはそれ以上に感じる場合は、音量を下げてください。不快感を覚えた場合はすぐに中止してください。",
+    cVoluntaryLabel: "参加の任意性",
+    cVoluntary: "参加は任意です。理由を述べることなく、いつでも中止でき、中止による不利益は一切ありません。",
+    cPrivacyLabel: "プライバシー",
+    cPrivacy: "回答は匿名で記録され、氏名や連絡先は収集しません（年齢、性別、聴力についてのみお尋ねします）。データは研究目的にのみ使用し、個人が特定されない形で公表します。",
+    cMinorLabel: "18歳未満の方へ",
+    cMinor: "保護者の同意と付き添いが必要です。本オンライン調査では、保護者の方がこの説明を読み、下の保護者用チェックボックスにチェックを入れてください。",
+    cContactLabel: "連絡先",
+    cContact: "Hsin-Ni Ho、九州大学 芸術工学研究院、メール：",
+    guardianCheck: "私はこの参加者（18歳未満）の保護者です。上記の説明を読み、参加に同意します。",
     leaveWarning: "⚠ 終了する前にこのページを閉じたり再読み込みしたりすると、最初からやり直しになります。",
     requiredNote: "以下のすべての項目にご回答ください（必須）。",
     hearingLabel: "聴力についてお答えください",
@@ -506,7 +541,7 @@ const I18N = {
     genderFemale: "女性",
     genderOther: "その他",
     genderNoAnswer: "無回答",
-    consentCheck: "上記の説明を読み、調査への参加に同意します。",
+    consentCheck: "上記の説明を読み、参加に同意します。",
     instrTitle: "回答方法",
     instr1: "各試行で、水を容器に注ぐ音が流れます。「再生」ボタンを押して、音を聞いてください。",
     instr2: "その音から、何の素材の容器か、4つの選択肢から1つ選んでください。選択肢は、音を最後まで聞いて選んでください。「次へ」を押すまでは選び直せます。",
@@ -527,7 +562,7 @@ const I18N = {
     choice_plastic: "プラスチック",
     next: "次へ",
     counterPractice: "練習 {i} / {n}",
-    volumeNote: "練習の間に、音量を聞きやすい大きさに調整してください。",
+    volumeNote: "練習の間に、音量を聞きやすい大きさ（80 dBA未満。交通量の多い道路の騒音より小さい音）に調整してください。",
     instrPractice: "最初に3回の練習試行があります。練習のあと、本番が始まります。練習中に、音量を聞きやすい大きさに調整してください。本番の途中で、休憩が入ります。",
     mainIntroTitle: "練習は終わりです",
     mainIntro1: "これから本番が始まります。練習と同じように、音を聞いて、容器の素材を選んでください。",
@@ -553,8 +588,25 @@ const I18N = {
   en: {
     eyebrow: "[Kyushu University]",
     title: "Water Pouring Sound Listening Survey",
-    consent1: "This survey is part of a study on how well people can tell, from the sound of water being poured, what material a container is made of. It takes about 10 minutes. You will listen to audio clips and choose one answer from four options. We recommend using headphones or earphones.",
-    consent2: "Responses are anonymous and used only for research. Participation is voluntary; you may stop at any time.",
+    cTitleLabel: "Research title",
+    cTitle: "Beyond Physical Properties: How Multisensory Inputs Drive Shitsukan Perception and Behaviors",
+    cPiLabel: "Principal investigator",
+    cPi: "Hsin-Ni Ho (Faculty of Design, Kyushu University)",
+    cPurposeLabel: "Purpose",
+    cPurpose: "To understand how people perceive Shitsukan (material) from a combination of temperature, touch, vision, and hearing. This survey focuses on hearing: whether people can tell what material a container is made of from the sound of water being poured into it.",
+    cDoLabel: "What you will do",
+    cDo: "Listen to short audio clips of water being poured into containers, and choose from four options (glass, steel, plastic or paperboard) the material you think each container is made of. There are practice trials first and a short break partway through. It takes about 10 minutes. Please complete this survey using headphones or earphones.",
+    cSafetyLabel: "Safety",
+    cSafety: "This survey involves only listening to sounds on your own device; no sensors are used. We recommend setting the volume to a comfortable level below 80 dBA. For reference, 80 dBA is about as loud as heavy city traffic beside a road, or a loud alarm clock ringing nearby; if the sound seems that loud or louder, please turn the volume down. Stop immediately if you feel any discomfort.",
+    cVoluntaryLabel: "Voluntary participation",
+    cVoluntary: "Participation is voluntary. You may stop at any time without giving a reason and without any disadvantage.",
+    cPrivacyLabel: "Privacy",
+    cPrivacy: "Responses are recorded anonymously; names and contact details are not collected (only your age, gender and hearing are asked). Data will be used only for research and published in a form that cannot identify individuals.",
+    cMinorLabel: "Participants under 18",
+    cMinor: "Consent and accompaniment of a parent or guardian are required. For this online survey, a guardian must read this explanation and tick the guardian box below.",
+    cContactLabel: "Contact",
+    cContact: "Hsin-Ni Ho, Faculty of Design, Kyushu University. E-mail:",
+    guardianCheck: "I am the parent or guardian of this participant (under 18). I have read the explanation above and agree to the participation.",
     leaveWarning: "⚠ If you close or reload this page before finishing, you will have to start over from the beginning.",
     requiredNote: "All questions below are required.",
     hearingLabel: "How would you describe your hearing?",
@@ -568,7 +620,7 @@ const I18N = {
     genderFemale: "Female",
     genderOther: "Other",
     genderNoAnswer: "Prefer not to answer",
-    consentCheck: "I have read the information above and agree to take part.",
+    consentCheck: "I have read the explanation above and agree to participate.",
     instrTitle: "Instruction",
     instr1: "On each trial you will hear the sound of water being poured into a container. Press the \"Play\" button to listen.",
     instr2: "Based on the sound, choose which of the four materials you think the container is made of. The options unlock once you have heard the clip to the end. You can change your choice until you press \"Next\".",
@@ -589,7 +641,7 @@ const I18N = {
     choice_plastic: "Plastic",
     next: "Next",
     counterPractice: "Practice {i} / {n}",
-    volumeNote: "Please use these practice trials to adjust the volume to a comfortable level.",
+    volumeNote: "Please use these practice trials to adjust the volume to a comfortable level below 80 dBA (quieter than heavy city traffic).",
     instrPractice: "There are 3 practice trials first, then the main trials begin. Please use the practice trials to adjust the volume to a comfortable level. You will get a break halfway through the main trials.",
     mainIntroTitle: "Practice finished",
     mainIntro1: "The main trials start now. As in the practice, listen to each sound and choose the material of the container.",
@@ -627,6 +679,7 @@ const session = {
   age: "",
   gender: "",
   hearing: "",
+  guardian: "",      // "yes" = guardian box ticked (under 18); "not_required" = 18 or over
   sendErrors: [],    // short log of why uploads failed, for diagnosis
   startedAt: new Date().toISOString(),
   device: null,
@@ -884,6 +937,7 @@ function endTrial() {
     age: session.age,
     gender: session.gender,
     hearing: session.hearing,
+    guardian_consent: session.guardian,
     lang,
     trial: idx + 1,
     trial_type: t.phase,
@@ -1164,19 +1218,28 @@ function ageValue() {
   const n = Number(v);
   return (v !== "" && Number.isInteger(n) && n >= 1 && n <= 120) ? String(n) : "";
 }
+// Under 18: a parent or guardian must also tick the guardian box (shown only for ages 1-17).
+function isMinor() { const a = ageValue(); return a !== "" && Number(a) < 18; }
 function allAnswered() {
   return ageValue() !== ""
     && !!document.querySelector('input[name="gender"]:checked')
     && !!document.querySelector('input[name="hearing"]:checked')
+    && (!isMinor() || $("guardian").checked)
     && $("consent").checked;
 }
-function updateConsentGate() { $("btn-consent").disabled = !allAnswered(); }
+function updateConsentGate() {
+  $("guardian-row").hidden = !isMinor();
+  if (!isMinor()) $("guardian").checked = false;
+  $("btn-consent").disabled = !allAnswered();
+}
 $("consent").addEventListener("change", updateConsentGate);
+$("guardian").addEventListener("change", updateConsentGate);
 $("age").addEventListener("input", updateConsentGate);
 document.querySelectorAll('input[name="gender"], input[name="hearing"]').forEach(r => r.addEventListener("change", updateConsentGate));
 $("btn-consent").addEventListener("click", () => {
   if (!allAnswered()) return;
   session.age = ageValue();
+  session.guardian = isMinor() ? "yes" : "not_required";
   session.gender = (document.querySelector('input[name="gender"]:checked') || {}).value || "";
   session.hearing = (document.querySelector('input[name="hearing"]:checked') || {}).value || "";
   // Register now, in the background, while the participant reads the
