@@ -50,7 +50,7 @@
     flex: 1 0 auto;
     display: grid;
     place-items: center;
-    padding: 32px 20px;
+    padding: 20px 20px;
   }
   .screen { display: none; width: 100%; }
   .screen.active { display: block; }
@@ -107,10 +107,18 @@
     font-size: 15px; color: var(--ink); cursor: pointer;
   }
   .radio-group.vertical { flex-direction: column; gap: 10px; }
-  .consent-list { margin: 0 0 6px; }
-  .consent-list dt { font: 500 12px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin: 16px 0 3px; }
-  .consent-list dd { margin: 0; color: var(--ink-soft); max-width: 62ch; }
-  .consent-list a { color: var(--ink); }
+  .done-contact { font-size: 14.5px; line-height: 1.55; margin-top: 4px; }
+  .done-contact p { margin: 0 0 6px; }
+  .done-contact a { color: var(--ink); }
+  .consent-list { margin: 0 0 4px; }
+  .consent-list dt { display: inline; font: 500 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin: 0 8px 0 0; }
+  .consent-list dd { display: inline; margin: 0; color: var(--ink-soft); font-size: 14.5px; line-height: 1.5; }
+  .consent-list dd::after { content: ""; display: block; margin-bottom: 9px; }
+  .form-row { display: flex; flex-direction: column; gap: 12px; }   /* age, then gender on its own row */
+  #s-consent .panel { padding-top: 26px; padding-bottom: 24px; }
+  #s-consent h1 { margin-bottom: 14px; }
+  #s-consent .stack { gap: 12px; }
+  #s-consent .radio-group.vertical { gap: 6px; }
   .req-note { font-size: 13px; color: var(--ink-faint); margin: 0 0 4px; }
   .radio-group input[type="radio"] {
     width: 18px; height: 18px; accent-color: var(--ink); flex: none; margin: 0;
@@ -260,25 +268,14 @@
       <p class="eyebrow" data-i18n="eyebrow"></p>
       <h1 data-i18n="title"></h1>
       <dl class="consent-list">
-        <dt data-i18n="cTitleLabel"></dt><dd data-i18n="cTitle"></dd>
-        <dt data-i18n="cPiLabel"></dt><dd data-i18n="cPi"></dd>
         <dt data-i18n="cPurposeLabel"></dt><dd data-i18n="cPurpose"></dd>
         <dt data-i18n="cDoLabel"></dt><dd data-i18n="cDo"></dd>
         <dt data-i18n="cSafetyLabel"></dt><dd data-i18n="cSafety"></dd>
-        <dt data-i18n="cVoluntaryLabel"></dt><dd data-i18n="cVoluntary"></dd>
         <dt data-i18n="cPrivacyLabel"></dt><dd data-i18n="cPrivacy"></dd>
-        <dt data-i18n="cMinorLabel"></dt><dd data-i18n="cMinor"></dd>
-        <dt data-i18n="cContactLabel"></dt>
-        <dd><span data-i18n="cContact"></span> <a href="mailto:hohsinni@design.kyushu-u.ac.jp">hohsinni@design.kyushu-u.ac.jp</a></dd>
-        <dt data-i18n="cEthicsLabel"></dt>
-        <dd>
-          <span data-i18n="cEthics"></span><br>
-          <span data-i18n="cEthicsReceipt"></span><br>
-          <span data-i18n="cEthicsApproval"></span>
-        </dd>
       </dl>
       <div class="stack" style="margin-top:22px">
         <p class="req-note" data-i18n="requiredNote"></p>
+        <div class="form-row">
         <label class="field">
           <span data-i18n="ageLabel"></span>
           <input type="number" id="age" inputmode="numeric" min="1" max="120" step="1" autocomplete="off" required>
@@ -291,6 +288,7 @@
             <label><input type="radio" name="gender" value="other"><span data-i18n="genderOther"></span></label>
             <label><input type="radio" name="gender" value="no_answer"><span data-i18n="genderNoAnswer"></span></label>
           </div>
+        </div>
         </div>
         <div class="field">
           <span data-i18n="hearingLabel"></span>
@@ -384,6 +382,11 @@
         </div>
       </div>
       <p data-i18n="done1"></p>
+      <div class="done-contact">
+        <p data-i18n="doneContact"></p>
+        <p><span data-i18n="doneContactPi"></span> <a href="mailto:hohsinni@design.kyushu-u.ac.jp">hohsinni@design.kyushu-u.ac.jp</a></p>
+        <p><span data-i18n="doneContactRes"></span> <a href="mailto:cheezj@design.kyushu-u.ac.jp">cheezj@design.kyushu-u.ac.jp</a></p>
+      </div>
       <div class="actions" style="justify-content:flex-start">
         <button type="button" class="secondary" id="btn-csv" data-i18n="download"></button>
         <button type="button" class="secondary" id="btn-restart" data-i18n="restart"></button>
@@ -515,28 +518,14 @@ const I18N = {
   ja: {
     eyebrow: "［九州大学］",
     title: "水を注ぐ音の聞き取り調査",
-    cTitleLabel: "研究課題",
-    cTitle: "物理特性を超えて：マルチモーダル感覚情報が質感知覚と行動に及ぼす影響",
-    cPiLabel: "研究責任者",
-    cPi: "Hsin-Ni Ho（九州大学 芸術工学研究院）",
-    cPurposeLabel: "研究の目的",
-    cPurpose: "温度・触覚・視覚・聴覚の組み合わせから、人が質感（Shitsukan）をどのように知覚するかを理解することを目的としています。本調査では聴覚に注目し、容器に水を注ぐ音から、その容器が何の素材でできているかを判断できるかどうかを調べます。",
+    cPurposeLabel: "調査の目的",
+    cPurpose: "本調査は、容器に水を注ぐ音から、その容器が何の素材でできているかを判断できるかどうかを調べるものです。",
     cDoLabel: "参加の内容",
-    cDo: "容器に水を注ぐ短い音声を聞き、それぞれの容器が何の素材でできていると思うかを、4つの選択肢（ガラス、スチール、プラスチック、紙）から1つ選んでお答えください。最初に練習試行があり、途中で短い休憩があります。所要時間は約10分です。本調査は、イヤホンまたはヘッドホンを使用してご参加ください。",
-    cSafetyLabel: "安全性",
-    cSafety: "本調査では、ご自身の端末で音を聞くだけで、センサー等は使用しません。音量は、聞きやすい大きさで、80 dBA未満に設定することをおすすめします。80 dBAは、交通量の多い道路の近くの騒音や、すぐそばで鳴る大きな目覚まし時計の音くらいの大きさです。それほど大きく、またはそれ以上に感じる場合は、音量を下げてください。不快感を覚えた場合はすぐに中止してください。",
-    cVoluntaryLabel: "参加の任意性",
-    cVoluntary: "参加は任意です。理由を述べることなく、いつでも中止でき、中止による不利益は一切ありません。",
+    cDo: "容器に水を注ぐ短い音声を聞き、それぞれの容器が何の素材でできていると思うかを、4つの選択肢（ガラス、スチール、プラスチック、紙）から1つ選んでお答えください。最初に練習試行があり、途中で短い休憩があります。所要時間は10分以内です。本調査は、イヤホンまたはヘッドホンを使用してご参加ください。",
+    cSafetyLabel: "安全性と中止",
+    cSafety: "音量は、聞きやすい大きさで80 dBA未満（交通量の多い道路の騒音や、すぐそばで鳴る大きな目覚まし時計の音くらいが目安）に設定し、それより大きく感じる場合は下げてください。いつでも、不利益なく中止できます。",
     cPrivacyLabel: "プライバシー",
     cPrivacy: "回答は匿名で記録され、氏名や連絡先は収集しません（年齢、性別、聴力についてのみお尋ねします）。データは研究目的にのみ使用し、個人が特定されない形で公表します。",
-    cMinorLabel: "18歳未満の方へ",
-    cMinor: "保護者の同意と付き添いが必要です。本オンライン調査では、保護者の方がこの説明を読み、下の保護者用チェックボックスにチェックを入れてください。",
-    cContactLabel: "連絡先",
-    cContact: "Hsin-Ni Ho、九州大学 芸術工学研究院、メール：",
-    cEthicsLabel: "倫理審査",
-    cEthics: "本研究は、九州大学大学院芸術工学研究院研究倫理審査委員会の審査を受け、承認を得て実施しています。",
-    cEthicsReceipt: "受付番号：１２０５",
-    cEthicsApproval: "承認番号：８９７",
     guardianCheck: "私はこの参加者（18歳未満）の保護者です。上記の説明を読み、参加に同意します。",
     leaveWarning: "⚠ 終了する前にこのページを閉じたり再読み込みしたりすると、最初からやり直しになります。",
     requiredNote: "以下のすべての項目にご回答ください（必須）。",
@@ -591,6 +580,9 @@ const I18N = {
     subjectLabel: "被験者コード",
     preparing: "準備中…",
     partial: "一部のデータの送信に失敗しました。スタッフにお知らせください。",
+    doneContact: "ご質問がある場合は、以下までご連絡ください。",
+    doneContactPi: "研究責任者：Hsin-Ni Ho（九州大学 芸術工学研究院）　メール：",
+    doneContactRes: "研究担当者：Zhong Jian Chee（九州大学 芸術工学研究院）　メール：",
     done1: "",
     download: "データをダウンロード（CSV）",
     restart: "次の参加者を開始"
@@ -598,28 +590,14 @@ const I18N = {
   en: {
     eyebrow: "[Kyushu University]",
     title: "Water Pouring Sound Listening Survey",
-    cTitleLabel: "Research project title",
-    cTitle: "Beyond Physical Properties: How Multisensory Inputs Drive Shitsukan Perception and Behaviors",
-    cPiLabel: "Principal investigator",
-    cPi: "Hsin-Ni Ho (Faculty of Design, Kyushu University)",
     cPurposeLabel: "Purpose",
-    cPurpose: "To understand how people perceive Shitsukan (material) from a combination of temperature, touch, vision, and hearing. This survey focuses on hearing: whether people can tell what material a container is made of from the sound of water being poured into it.",
+    cPurpose: "This survey examines whether people can tell what material a container is made of from the sound of water being poured into it.",
     cDoLabel: "What you will do",
-    cDo: "Listen to short audio clips of water being poured into containers, and choose from four options (glass, steel, plastic or paperboard) the material you think each container is made of. There are practice trials first and a short break partway through. It takes about 10 minutes. Please complete this survey using headphones or earphones.",
+    cDo: "Listen to short audio clips of water being poured into containers, and choose from four options (glass, steel, plastic or paperboard) the material you think each container is made of. There are practice trials first and a short break partway through. It takes less than 10 minutes. Please complete this survey using headphones or earphones.",
     cSafetyLabel: "Safety",
-    cSafety: "This survey involves only listening to sounds on your own device; no sensors are used. We recommend setting the volume to a comfortable level below 80 dBA. For reference, 80 dBA is about as loud as heavy city traffic beside a road, or a loud alarm clock ringing nearby; if the sound seems that loud or louder, please turn the volume down. Stop immediately if you feel any discomfort.",
-    cVoluntaryLabel: "Voluntary participation",
-    cVoluntary: "Participation is voluntary. You may stop at any time without giving a reason and without any disadvantage.",
+    cSafety: "Please set the volume to a comfortable level below 80 dBA (about as loud as heavy city traffic or a loud alarm clock ringing nearby); if it seems louder, turn it down. You may stop at any time without any disadvantage.",
     cPrivacyLabel: "Privacy",
     cPrivacy: "Responses are recorded anonymously; names and contact details are not collected (only your age, gender and hearing are asked). Data will be used only for research and published in a form that cannot identify individuals.",
-    cMinorLabel: "Participants under 18",
-    cMinor: "Consent and accompaniment of a parent or guardian are required. For this online survey, a guardian must read this explanation and tick the guardian box below.",
-    cContactLabel: "Contact",
-    cContact: "Hsin-Ni Ho, Faculty of Design, Kyushu University. E-mail:",
-    cEthicsLabel: "Ethical approval",
-    cEthics: "This study has been reviewed and approved by the Research Ethics Review Committee of the Faculty of Design, Kyushu University.",
-    cEthicsReceipt: "Registration number: 1205",
-    cEthicsApproval: "Approval number: 897",
     guardianCheck: "I am the parent or guardian of this participant (under 18). I have read the explanation above and agree to the participation.",
     leaveWarning: "⚠ If you close or reload this page before finishing, you will have to start over from the beginning.",
     requiredNote: "All questions below are required.",
@@ -674,6 +652,9 @@ const I18N = {
     subjectLabel: "Subject code",
     preparing: "Preparing…",
     partial: "Some responses could not be sent. Please let the researcher know.",
+    doneContact: "If you have any questions, please contact:",
+    doneContactPi: "Principal investigator: Hsin-Ni Ho, Faculty of Design, Kyushu University. E-mail:",
+    doneContactRes: "Researcher: Zhong Jian Chee, Faculty of Design, Kyushu University. E-mail:",
     done1: "",
     download: "Download data (CSV)",
     restart: "New participant"
