@@ -424,7 +424,7 @@ const CONFIG = {
   // --- response ---
   // The four answer options. Each entry is a KEY; its on-screen label lives in I18N
   // as "choice_<key>" (so "glass" -> choice_glass), one per language.
-  CHOICES: ["glass", "steel", "plastic", "paperboard"],
+  CHOICES: ["glass", "metal", "plastic", "paperboard"],
   // Show the options in a new random order on EVERY trial (the order is logged in the
   // choice_order column). false = always the order above.
   RANDOMIZE_CHOICE_ORDER: true,
@@ -441,7 +441,7 @@ const CONFIG = {
   //   glass:      VID_20240417_000106 (cyl.)  VID_20240211_192516 (cyl.)  VID_20240403_235516 (cyl.)
   //   paperboard: VID_20240411_235647 (semi.) VID_20240323_001443 (cyl.)  VID_20240403_233343 (semi.)
   //   plastic:    VID_20240412_000004 (bottle.) VID_20240405_220856 (bottle.) VID_20240122_001042 (cyl.)
-  //   steel:      VID_20240405_220057 (cyl.)  VID_20240211_193633 (bottle.) VID_20240211_203945 (semi.)
+  //   metal:      VID_20240405_220057 (cyl.)  VID_20240211_193633 (bottle.) VID_20240211_203945 (semi.)
   STIMULI: [
     { name: "VID_20240417_000106_2.7_13.2", file: "audio/VID_20240417_000106_2.7_13.2.wav", material: "glass", shape: "cylindrical", audioPart: "full", containerId: 24, setting: "Ws-kitchen", totalDuration: 10.49118 },
     { name: "VID_20240417_000106_2.7_13.2_first", file: "audio/VID_20240417_000106_2.7_13.2_first.wav", material: "glass", shape: "cylindrical", audioPart: "first", containerId: 24, setting: "Ws-kitchen", totalDuration: 10.49118 },
@@ -470,15 +470,15 @@ const CONFIG = {
     { name: "VID_20240122_001042_3.0_14.5", file: "audio/VID_20240122_001042_3.0_14.5.wav", material: "plastic", shape: "cylindrical", audioPart: "full", containerId: 1, setting: "Ws-kitchen", totalDuration: 11.47926 },
     { name: "VID_20240122_001042_3.0_14.5_first", file: "audio/VID_20240122_001042_3.0_14.5_first.wav", material: "plastic", shape: "cylindrical", audioPart: "first", containerId: 1, setting: "Ws-kitchen", totalDuration: 11.47926 },
     { name: "VID_20240122_001042_3.0_14.5_second", file: "audio/VID_20240122_001042_3.0_14.5_second.wav", material: "plastic", shape: "cylindrical", audioPart: "second", containerId: 1, setting: "Ws-kitchen", totalDuration: 11.47926 },
-    { name: "VID_20240405_220057_1.6_12.3", file: "audio/VID_20240405_220057_1.6_12.3.wav", material: "steel", shape: "cylindrical", audioPart: "full", containerId: 51, setting: "Vgg-mrcr", totalDuration: 10.7602 },
-    { name: "VID_20240405_220057_1.6_12.3_first", file: "audio/VID_20240405_220057_1.6_12.3_first.wav", material: "steel", shape: "cylindrical", audioPart: "first", containerId: 51, setting: "Vgg-mrcr", totalDuration: 10.7602 },
-    { name: "VID_20240405_220057_1.6_12.3_second", file: "audio/VID_20240405_220057_1.6_12.3_second.wav", material: "steel", shape: "cylindrical", audioPart: "second", containerId: 51, setting: "Vgg-mrcr", totalDuration: 10.7602 },
-    { name: "VID_20240211_193633_3.4_13.4", file: "audio/VID_20240211_193633_3.4_13.4.wav", material: "steel", shape: "bottleneck", audioPart: "full", containerId: 26, setting: "Vgg-mrcr", totalDuration: 10.05292 },
-    { name: "VID_20240211_193633_3.4_13.4_first", file: "audio/VID_20240211_193633_3.4_13.4_first.wav", material: "steel", shape: "bottleneck", audioPart: "first", containerId: 26, setting: "Vgg-mrcr", totalDuration: 10.05292 },
-    { name: "VID_20240211_193633_3.4_13.4_second", file: "audio/VID_20240211_193633_3.4_13.4_second.wav", material: "steel", shape: "bottleneck", audioPart: "second", containerId: 26, setting: "Vgg-mrcr", totalDuration: 10.05292 },
-    { name: "VID_20240211_203945_2.3_13.3", file: "audio/VID_20240211_203945_2.3_13.3.wav", material: "steel", shape: "semiconical", audioPart: "full", containerId: 28, setting: "Ws-kitchen", totalDuration: 10.95709 },
-    { name: "VID_20240211_203945_2.3_13.3_first", file: "audio/VID_20240211_203945_2.3_13.3_first.wav", material: "steel", shape: "semiconical", audioPart: "first", containerId: 28, setting: "Ws-kitchen", totalDuration: 10.95709 },
-    { name: "VID_20240211_203945_2.3_13.3_second", file: "audio/VID_20240211_203945_2.3_13.3_second.wav", material: "steel", shape: "semiconical", audioPart: "second", containerId: 28, setting: "Ws-kitchen", totalDuration: 10.95709 }
+    { name: "VID_20240405_220057_1.6_12.3", file: "audio/VID_20240405_220057_1.6_12.3.wav", material: "metal", shape: "cylindrical", audioPart: "full", containerId: 51, setting: "Vgg-mrcr", totalDuration: 10.7602 },
+    { name: "VID_20240405_220057_1.6_12.3_first", file: "audio/VID_20240405_220057_1.6_12.3_first.wav", material: "metal", shape: "cylindrical", audioPart: "first", containerId: 51, setting: "Vgg-mrcr", totalDuration: 10.7602 },
+    { name: "VID_20240405_220057_1.6_12.3_second", file: "audio/VID_20240405_220057_1.6_12.3_second.wav", material: "metal", shape: "cylindrical", audioPart: "second", containerId: 51, setting: "Vgg-mrcr", totalDuration: 10.7602 },
+    { name: "VID_20240211_193633_3.4_13.4", file: "audio/VID_20240211_193633_3.4_13.4.wav", material: "metal", shape: "bottleneck", audioPart: "full", containerId: 26, setting: "Vgg-mrcr", totalDuration: 10.05292 },
+    { name: "VID_20240211_193633_3.4_13.4_first", file: "audio/VID_20240211_193633_3.4_13.4_first.wav", material: "metal", shape: "bottleneck", audioPart: "first", containerId: 26, setting: "Vgg-mrcr", totalDuration: 10.05292 },
+    { name: "VID_20240211_193633_3.4_13.4_second", file: "audio/VID_20240211_193633_3.4_13.4_second.wav", material: "metal", shape: "bottleneck", audioPart: "second", containerId: 26, setting: "Vgg-mrcr", totalDuration: 10.05292 },
+    { name: "VID_20240211_203945_2.3_13.3", file: "audio/VID_20240211_203945_2.3_13.3.wav", material: "metal", shape: "semiconical", audioPart: "full", containerId: 28, setting: "Ws-kitchen", totalDuration: 10.95709 },
+    { name: "VID_20240211_203945_2.3_13.3_first", file: "audio/VID_20240211_203945_2.3_13.3_first.wav", material: "metal", shape: "semiconical", audioPart: "first", containerId: 28, setting: "Ws-kitchen", totalDuration: 10.95709 },
+    { name: "VID_20240211_203945_2.3_13.3_second", file: "audio/VID_20240211_203945_2.3_13.3_second.wav", material: "metal", shape: "semiconical", audioPart: "second", containerId: 28, setting: "Ws-kitchen", totalDuration: 10.95709 }
   ],
   // PRACTICE: VID_20240331_163223 (plastic, bottleneck); each part is presented once, in a
   // random order, before the main trials. No feedback is shown. Set to [] for no practice.
@@ -521,7 +521,7 @@ const I18N = {
     cPurposeLabel: "調査の目的",
     cPurpose: "本調査は、容器に接触する音から、その容器が何の素材かを選択するものです。",
     cDoLabel: "参加する内容",
-    cDo: "容器に水を注ぐ短い音声を聞き、それぞれの容器が何の素材だと思うか、4つの選択肢（ガラス、スチール、プラスチック、紙）から1つ選んでください。最初に練習試行があり、途中で短い休憩があります。所要時間は10分以内です。本調査は、イヤホンまたはヘッドホンを使ってご参加ください。",
+    cDo: "容器に水を注ぐ短い音声を聞き、それぞれの容器が何の素材だと思うか、4つの選択肢（ガラス、金属、プラスチック、紙）から1つ選んでください。最初に練習試行があり、途中で短い休憩があります。所要時間は10分以内です。本調査は、イヤホンまたはヘッドホンを使ってご参加ください。",
     cSafetyLabel: "セキュリティと中止",
     cSafety: "音量は、聞きやすい80 dBA未満（交通量の多い道路の騒音や、すぐそばで鳴る大きな目覚まし時計の音くらいが目安）に設定し、それより大きく感じる場合は音量を下げてください。いつでも、不利益なく中止できます。",
     cPrivacyLabel: "プライバシー",
@@ -555,7 +555,7 @@ const I18N = {
     chooseOne: "ひとつ選んでください",
     audioError: "音声を再生できませんでした。スタッフにお知らせください。",
     question: "この容器は何の素材でできていますか？",
-    choice_steel: "スチール",
+    choice_metal: "金属",
     choice_glass: "ガラス",
     choice_paperboard: "紙",
     choice_plastic: "プラスチック",
@@ -593,7 +593,7 @@ const I18N = {
     cPurposeLabel: "Purpose",
     cPurpose: "This survey examines whether people can tell what material a container is made of from the sound of water being poured into it.",
     cDoLabel: "What you will do",
-    cDo: "Listen to short audio clips of water being poured into containers, and choose from four options (glass, steel, plastic or paperboard) the material you think each container is made of. There are practice trials first and a short break partway through. It takes less than 10 minutes. Please complete this survey using headphones or earphones.",
+    cDo: "Listen to short audio clips of water being poured into containers, and choose from four options (glass, metal, plastic or paperboard) the material you think each container is made of. There are practice trials first and a short break partway through. It takes less than 10 minutes. Please complete this survey using headphones or earphones.",
     cSafetyLabel: "Safety",
     cSafety: "Please set the volume to a comfortable level below 80 dBA (about as loud as heavy city traffic or a loud alarm clock ringing nearby); if it seems louder, turn it down. You may stop at any time without any disadvantage.",
     cPrivacyLabel: "Privacy",
@@ -627,7 +627,7 @@ const I18N = {
     chooseOne: "Choose one",
     audioError: "The sound could not be played. Please tell the researcher.",
     question: "What material is this container made of?",
-    choice_steel: "Steel",
+    choice_metal: "Metal",
     choice_glass: "Glass",
     choice_paperboard: "Paperboard",
     choice_plastic: "Plastic",
