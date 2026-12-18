@@ -107,6 +107,15 @@
     font-size: 15px; color: var(--ink); cursor: pointer;
   }
   .radio-group.vertical { flex-direction: column; gap: 10px; }
+  .feedback { margin: 2px 0 18px; padding: 14px 16px 12px; background: #fff; border: 1px solid var(--panel-edge); }
+  .fb-title { font: 500 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 2px; }
+  .fb-score { font-size: 22px; font-weight: 600; line-height: 1.3; color: var(--ink); margin: 0 0 10px; }
+  .fb-bar { position: relative; height: 14px; background: var(--panel); border: 1px solid var(--panel-edge); }
+  .fb-fill { height: 100%; width: 0; background: var(--ink); }
+  .fb-chance { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; background: var(--ink-faint); }
+  .fb-scale { position: relative; height: 20px; font: 500 12px var(--mono); color: var(--ink-soft); }
+  .fb-scale span { position: absolute; top: 4px; transform: translateX(-50%); white-space: nowrap; }
+  .fb-note { font-size: 13px; line-height: 1.5; color: var(--ink-soft); margin: 4px 0 0; }
   .done-contact { font-size: 14.5px; line-height: 1.55; margin-top: 4px; }
   .done-contact p { margin: 0 0 6px; }
   .done-contact a { color: var(--ink); }
@@ -371,6 +380,16 @@
       <p class="eyebrow" data-i18n="eyebrow"></p>
       <h1 data-i18n="doneTitle"></h1>
       <p class="status" id="send-status"></p>
+      <div class="feedback" id="feedback" hidden>
+        <p class="fb-title" data-i18n="fbTitle"></p>
+        <p class="fb-score" id="fb-score"></p>
+        <div class="fb-bar" id="fb-bar" role="img">
+          <div class="fb-fill" id="fb-fill"></div>
+          <div class="fb-chance" id="fb-chance"></div>
+        </div>
+        <div class="fb-scale"><span id="fb-chance-label"></span></div>
+        <p class="fb-note" id="fb-note"></p>
+      </div>
       <div class="row" style="gap:28px;align-items:flex-start">
         <div>
           <p data-i18n="subjectLabel" style="margin-bottom:2px"></p>
@@ -583,6 +602,10 @@ const I18N = {
     doneContact: "ご質問がある場合は、以下までご連絡ください。",
     doneContactPi: "研究責任者：Hsin-Ni Ho（九州大学 芸術工学研究院）　メール：",
     doneContactRes: "研究担当者：Zhong Jian Chee（九州大学 芸術工学研究院）　メール：",
+    fbTitle: "あなたの結果",
+    fbScore: "正解率 {pct}%（{n}問中{k}問正解）",
+    fbChance: "チャンスレベル {chance}%",
+    fbNote: "チャンスレベルは{chance}%です。素材は{options}つの選択肢から選ぶため、当てずっぽうで答えた場合に期待される正解率です。練習試行は含まれません。",
     done1: "",
     download: "データをダウンロード（CSV）",
     restart: "次の参加者を開始"
@@ -655,6 +678,10 @@ const I18N = {
     doneContact: "If you have any questions, please contact:",
     doneContactPi: "Principal investigator: Hsin-Ni Ho, Faculty of Design, Kyushu University. E-mail:",
     doneContactRes: "Researcher: Zhong Jian Chee, Faculty of Design, Kyushu University. E-mail:",
+    fbTitle: "Your result",
+    fbScore: "{pct}% correct ({k} of {n} trials)",
+    fbChance: "Chance level {chance}%",
+    fbNote: "Chance level is {chance}%: the score you would expect from guessing, because there are {options} materials to choose from. Practice trials are not counted.",
     done1: "",
     download: "Download data (CSV)",
     restart: "New participant"
@@ -737,6 +764,7 @@ function applyLang(code) {
   // re-render dynamic text that isn't driven by data-i18n
   if ($("s-trial").classList.contains("active")) { updateCounterText(); renderChoices(); updatePlayUi(); }
   if ($("s-done").classList.contains("active") && lastStatusKey) $("send-status").textContent = T[lastStatusKey];
+  if ($("s-done").classList.contains("active")) renderFeedback();
 }
 
 /* ---------- navigation ---------- */
@@ -1101,6 +1129,25 @@ function toCsv() {
   return [cols.join(","), ...session.rows.map(r => cols.map(k => esc(r[k])).join(","))].join("\n");
 }
 let lastStatusKey = null;
+// Percent correct on the MAIN trials against chance (1 / number of answer options).
+function renderFeedback() {
+  const main = session.rows.filter(r => r.trial_type === "main");
+  const box = $("feedback");
+  if (!main.length) { box.hidden = true; return; }
+  const k = main.filter(r => r.correct === 1).length, n = main.length;
+  const pct = Math.round(100 * k / n);
+  const options = CONFIG.CHOICES.length;
+  const chance = Math.round(100 / options);
+  $("fb-score").textContent = fmt(T.fbScore, { pct, k, n });
+  $("fb-fill").style.width = pct + "%";
+  $("fb-chance").style.left = chance + "%";
+  const label = $("fb-chance-label");
+  label.textContent = fmt(T.fbChance, { chance });
+  label.style.left = chance + "%";
+  $("fb-note").textContent = fmt(T.fbNote, { chance, options });
+  $("fb-bar").setAttribute("aria-label", fmt(T.fbScore, { pct, k, n }) + ". " + fmt(T.fbChance, { chance }));
+  box.hidden = false;
+}
 function csvVisible(key) {
   if (!CONFIG.ENDPOINT_URL || CONFIG.CSV_DOWNLOAD === "always") return true;
   if (CONFIG.CSV_DOWNLOAD === "never") return false;
@@ -1116,6 +1163,7 @@ function setStatus(key) {
 // until the upload settles, because restarting would discard anything unsent.
 async function finish() {
   show("s-done");
+  renderFeedback();
   $("code").textContent = session.subject ? `${session.subject}-${session.id}` : session.id;
   $("subject").textContent = session.subject || "—";
   if (!CONFIG.ENDPOINT_URL) { setStatus("offline"); return; }
